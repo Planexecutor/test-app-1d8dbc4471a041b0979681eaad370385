@@ -1,0 +1,7 @@
+FROM node:20-alpine AS runtime
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev --if-present
+COPY . .
+EXPOSE 8080
+CMD ["node", "index.js"]
